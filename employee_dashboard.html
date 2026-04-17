@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero card">
+  <h1>{{ tr.app_title }}</h1>
+  <p class="muted">{{ tr.overview_text }}</p>
+</div>
+<div class="grid two">
+  <section class="card">
+    <h2>{{ tr.admin }}</h2>
+    <p class="muted">{{ tr.admin_login_help }}</p>
+    <form method="post" class="stack">
+      <input type="hidden" name="login_type" value="admin">
+      <label>{{ tr.password }}</label>
+      <input type="password" name="password" required>
+      <button type="submit">{{ tr.login }}</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>{{ tr.employee }}</h2>
+    <p class="muted">{{ tr.employee_login_help }}</p>
+    <form method="post" class="stack">
+      <input type="hidden" name="login_type" value="employee">
+      <label>{{ tr.name }}</label>
+      <input type="text" name="name" required>
+      <label>{{ tr.code }}</label>
+      <input type="password" name="password" required>
+      <button type="submit">{{ tr.login }}</button>
+    </form>
+  </section>
+</div>
+<div class="card">
+  <h3>{{ tr.network_info }}</h3>
+  <p class="muted">{{ tr.network_hint }}</p>
+  <p><a class="network-link" href="{{ network_url }}">{{ network_url }}</a></p>
+  <p class="muted">{{ tr.mobile_tip }}</p>
+</div>
+{% endblock %}
